@@ -1,67 +1,29 @@
-accounts = {
-    101: ["Amar", 5000],
-    102: ["Sara", 3000],
-}
-transactions = []
+stack = []
 
-while True:
-    print("====SMART BANKING SYSTEM====")
-    print("1. Check Balance")
-    print("2. Deposit")
-    print("3. Withdraw")
-    print("4. View Transactions")
-    print("5. View Active Accounts")
-    print("6. Exit")
+stack.append("Safrin Plate")
+stack.append("Apu's Plate")
+stack.append("Papa's Plate")
 
-    choice = input("Enter your option: ").strip()
+print("Stack: ",stack)
 
-    if choice == "1":
-        acc = int(input("Enter your account number: "))
-        if acc in accounts:
-            print("Name:", accounts[acc][0])
-            print("Balance:", accounts[acc][1])
-        else:
-            print("Account not found!")
+removing_plate = stack.pop()
+print("Removing Plate: ",removing_plate)
+print("After removing plate: ",stack)
 
-    elif choice == "2":
-        acc = int(input("Enter your account number: "))
-        if acc in accounts:
-            amount = int(input("Enter deposit amount: "))
-            if amount > 0:
-                accounts[acc][1] += amount
-                transactions.append((acc, "Deposit", amount))
-                print("Deposit successful!")
-            else:
-                print("Invalid amount")
-        else:
-            print("Account not found.")
+stack.pop()
+print("Stack after 2nd removal: ",stack)
 
-    elif choice == "3":
-        acc = int(input("Enter your account number: "))
-        if acc in accounts:
-            amount = int(input("Enter withdraw amount: "))
-            if 0 < amount <= accounts[acc][1]:
-                accounts[acc][1] -= amount
-                transactions.append((acc, "Withdraw", amount))
-                print("Withdraw Successful")
-            else:
-                print("Insufficient funds or invalid amount!")
-        else:
-            print("Account not found")
+queue = []
 
-    elif choice == "4":
-        print("Transaction History")
-        for t in transactions:
-            print(t)
+queue.append("Person X")
+queue.append("Person Y")
+queue.append("Person Z")
+queue.append("Person W")
 
-    elif choice == "5":
-        print("Active accounts")
-        for acc, details in accounts.items():
-            print(f"{acc}: {details[0]} (Balance: {details[1]})")
+print("Queue for ticket booking: ", queue)
 
-    elif choice == "6":
-        print("Thank you for using Smart Bank.")
-        break
+queue.pop(0)
+print("Ticket line after serving the 1st person: ", queue)
 
-    else:
-        print("Invalid choice.")
+queue.pop(0)
+print("Ticket line after serving the 2nd person: ", queue)
